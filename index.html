@@ -286,7 +286,7 @@
     <header class="topbar">
       <div>
         <h1>午时成长计划·卡片生成</h1>
-        <p>填写信息并预览，确认无误后点击「下载图片」，将 PNG 发给 HR 即可。</p>
+        <p>填写信息并预览，确认无误后点击「下载图片」</p>
       </div>
     </header>
 
@@ -300,7 +300,7 @@
 
       <div class="field">
         <label for="topic">主题</label>
-        <input id="topic" value="如何把灵感变成可落地的设计方案" />
+        <input id="topic" value="把灵感变成可落地方案" />
       </div>
 
       <div class="field">
@@ -362,7 +362,7 @@
 
     const defaults = {
       issue: "2026年-第3期",
-      topic: "如何把灵感变成可落地的设计方案",
+      topic: "把灵感变成可落地方案",
       speaker: "San",
       intro: "从日常项目出发，分享如何拆解需求、寻找灵感，并把创意推进成可执行方案。\n适合对视觉设计、品牌表达、跨团队协作感兴趣的同学一起交流。",
       time: "周五 12:00",
@@ -697,14 +697,13 @@
 
       ctx.shadowColor = "transparent";
       ctx.fillStyle = "#f8f8f4";
-      ctx.fillRect(80, 760, 1080, canvas.height - 760);
+      ctx.fillRect(0, 760, canvas.width, canvas.height - 760);
 
       ctx.save();
       ctx.fillStyle = "#ff3039";
       ctx.beginPath();
       ctx.arc(-145, 1110, 272, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillRect(0, 1048, 260, 144);
       ctx.beginPath();
       ctx.arc(canvas.width + 42, canvas.height + 30, 246, 0, Math.PI * 2);
       ctx.fill();
@@ -712,9 +711,6 @@
 
       ctx.fillStyle = "#eeeeee";
       fillRounded(moduleX, contentY, moduleW, contentH, 48, "#eeeeee");
-      if (mascotImage.complete && mascotImage.naturalWidth) {
-        ctx.drawImage(mascotImage, 36, 650, 336, 278);
-      }
       ctx.font = font(54, 950);
       ctx.fillStyle = "#111";
       drawCenteredWrappedText(topic, 622, 965, 800, 72, 3);
