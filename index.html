@@ -437,6 +437,28 @@
       ctx.restore();
     }
 
+    function coverTemplateMascot() {
+      const x0 = 28;
+      const y0 = 630;
+      const w0 = 360;
+      const h0 = 298;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x0, y0, w0, h0);
+      ctx.clip();
+      ctx.fillStyle = "#f8f8f4";
+      ctx.fillRect(x0, y0, w0, h0);
+      ctx.globalAlpha = 0.08;
+      for (let i = 0; i < 850; i += 1) {
+        const x = x0 + ((i * 41) % w0);
+        const y = y0 + ((i * 97) % h0);
+        const tone = 184 + ((i * 19) % 66);
+        ctx.fillStyle = `rgb(${tone},${tone},${tone})`;
+        ctx.fillRect(x, y, 1, 1);
+      }
+      ctx.restore();
+    }
+
     function drawBarcode(x, y) {
       ctx.fillStyle = "#111";
       const bars = [5, 4, 8, 3, 4, 7, 3, 5, 9, 4, 3, 6, 5, 3, 8, 5];
@@ -696,6 +718,7 @@
       ctx.fillText(issue, 985, 662);
 
       ctx.shadowColor = "transparent";
+      coverTemplateMascot();
       ctx.fillStyle = "#f8f8f4";
       ctx.fillRect(0, 760, canvas.width, canvas.height - 760);
 
@@ -711,6 +734,9 @@
 
       ctx.fillStyle = "#eeeeee";
       fillRounded(moduleX, contentY, moduleW, contentH, 48, "#eeeeee");
+      if (mascotImage.complete && mascotImage.naturalWidth) {
+        ctx.drawImage(mascotImage, 28, 630, 360, 298);
+      }
       ctx.font = font(54, 950);
       ctx.fillStyle = "#111";
       drawCenteredWrappedText(topic, 622, 965, 800, 72, 3);
